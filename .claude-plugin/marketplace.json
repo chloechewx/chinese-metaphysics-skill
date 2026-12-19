@@ -1,6 +1,6 @@
 {
   "name": "chinese-metaphysics-marketplace",
-  "description": "Classical Chinese metaphysics chart casting for Claude Code — BaZi, Zi Wei Dou Shu, Qi Men Dun Jia",
+  "description": "Classical Chinese metaphysics chart casting for Claude Code — BaZi, Zi Wei Dou Shu, Qi Men Dun Jia and the Western zodiac",
   "owner": {
     "name": "chloechewx"
   },
@@ -8,11 +8,11 @@
     {
       "name": "chinese-metaphysics",
       "source": "./chinese-metaphysics",
-      "description": "Cast and interpret BaZi, Zi Wei Dou Shu, and Qi Men Dun Jia charts with deterministic Python scripts",
-      "version": "1.1.0",
+      "description": "Cast and interpret BaZi, Zi Wei Dou Shu, Qi Men Dun Jia and Western tropical charts with houses, relationship synastry and planetary transits",
+      "version": "1.4.0",
       "license": "MIT",
       "category": "productivity",
-      "tags": ["chinese-astrology", "bazi", "ziwei", "qimen", "metaphysics"]
+      "tags": ["chinese-astrology", "bazi", "ziwei", "qimen", "metaphysics", "western-astrology"]
     }
   ]
 }

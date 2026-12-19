@@ -15,8 +15,8 @@ school: some professional engines use TRUE SOLAR TIME; other engines
 following the clock-time school (verified empirically
 2026-06: gold chart yields hour 甲子 there vs 癸亥 here) use CLOCK TIME
 with no longitude correction. Neither is a bug. Our scripts default to
-solar time when --longitude is given; pass --no-solar-correction to
-reproduce clock-time-school charts. ALWAYS report when the correction
+solar time when --longitude is given. In read.py omit --longitude for
+clock time and omit --question-longitude for a clock-time board. Report when the correction
 changes the two-hour slot, and show both variants.
 
 ## 2. Late Zi hour (23:00-23:59) day boundary (BaZi)
