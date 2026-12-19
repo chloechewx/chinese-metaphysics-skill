@@ -17,7 +17,9 @@ details{border-top:1px solid #c7d0c6;margin-top:12px}p{margin:10px 0}footer{padd
 @media(max-width:550px){main{padding:20px 14px}article{padding:9px 3px;font-size:13px}article b{font-size:26px}td,th{font-size:12px;padding:7px 2px}.nine div{padding:8px 2px}.nine strong{font-size:15px}button{font-size:12px}}
 @media print{body{background:white}button{display:none}section,.nine,article,tr{break-inside:avoid}main{padding:0}details>*{display:block!important}}
 """
-NAMES = dict(zip("木火土金水", ["Wood", "Fire", "Earth", "Metal", "Water"]))
+NAMES = dict(
+    zip("木火土金水", ["Wood", "Fire", "Earth", "Metal", "Water"], strict=False)
+)
 PALACES = {
     "命宫": "Life",
     "兄弟": "Siblings",
@@ -62,6 +64,7 @@ STARS = dict(
             "decisive action",
             "reinvention",
         ],
+        strict=False,
     )
 )
 
@@ -83,11 +86,77 @@ def table(headers, rows):
     )
 
 
+def western_section(w):
+    title = "<section><label>Western zodiac · Tropical</label>"
+    if "possible_signs" in w:
+        names = w["possible_signs"]
+        title += "<h2>" + " or ".join(names["Sun"]) + " Sun</h2>"
+        title += (
+            "<p>"
+            + escape(w["date"])
+            + " · "
+            + escape(w["zone"] or "Time zone unknown")
+            + "</p>"
+        )
+        if "Moon" in names:
+            title += (
+                "<p>Possible Moon placement · " + " or ".join(names["Moon"]) + "</p>"
+            )
+    else:
+        points = w["placements"]
+        big_three = ["Sun", "Moon", "Ascendant"]
+        title += (
+            "<h2>"
+            + " · ".join(
+                points[k]["sign"] + " " + ("rising" if k == "Ascendant" else k)
+                for k in big_three
+                if k in points
+            )
+            + "</h2>"
+        )
+        title += "<p>" + escape(w["clock"]) + " · " + escape(w["zone"]) + "</p>"
+        title += table(
+            ["Point", "Sign", "Degree", "Element", "Mode"],
+            [
+                (
+                    name,
+                    p["sign"],
+                    f"{p['degree_in_sign']:.3f}°",
+                    p["element"],
+                    p["modality"],
+                )
+                for name, p in points.items()
+            ],
+        )
+        if w["aspects"]:
+            title += (
+                "<details><summary>Major aspects · closest first</summary>"
+                + table(
+                    ["Points", "Aspect", "Orb"],
+                    [
+                        (" / ".join(a["bodies"]), a["aspect"], f"{a['orb']:.2f}°")
+                        for a in w["aspects"]
+                    ],
+                )
+                + "</details>"
+            )
+    return (
+        title
+        + "".join("<aside>" + escape(msg) + "</aside>" for msg in w["warnings"])
+        + "</section>"
+    )
+
+
 def render(data):
+    label = (
+        "Western Zodiac"
+        if "western" in data and "bazi" not in data and "partial_bazi" not in data
+        else "Chinese Metaphysics"
+    )
     out = [
         '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">',
-        "<title>Chinese Metaphysics</title><style>" + STYLE + "</style><main>",
-        '<header><button onclick="window.print()">Print / PDF</button><label>Chinese Metaphysics</label>',
+        f"<title>{label}</title><style>" + STYLE + "</style><main>",
+        f'<header><button onclick="window.print()">Print / PDF</button><label>{label}</label>',
         "<h1>" + escape(data["topic"].capitalize()) + " reading</h1>",
     ]
     if "bazi" in data:
@@ -120,7 +189,7 @@ def render(data):
             f'<small>{method} · {b["chart_time"].replace("T", " ")} · {b["void"]} void branches</small><div class="grid">'
         )
         for i, (name, pillar) in enumerate(
-            zip(("Year", "Month", "Day", "Hour"), b["pillars"])
+            zip(("Year", "Month", "Day", "Hour"), b["pillars"], strict=False)
         ):
             out.append(
                 f"<article>{name}<b>{pillar[0]}<br>{pillar[1]}</b>{b['ten_gods'][i]}</article>"
@@ -224,6 +293,8 @@ def render(data):
             )
             + "</details></section>"
         )
+    if "western" in data:
+        out.append(western_section(data["western"]))
     if "qimen" in data:
         q = data["qimen"]
         out.append(

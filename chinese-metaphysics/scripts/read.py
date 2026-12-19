@@ -7,9 +7,7 @@ from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-import methods as m
-from cast_bazi import BRANCHES
-from cast_bazi import cast as cast_bazi
+from chart_time import local_time
 
 TOPICS = {
     "general": ("命宫", None, None),
@@ -28,7 +26,7 @@ def cross_check(data, topic):
         matches = []
         for i, name in enumerate(("year", "month", "day", "hour")):
             visible = [(b["pillars"][i][0], b["ten_gods"][i])]
-            hidden = zip(b["hidden_stems"][i], b["hidden_gods"][i])
+            hidden = zip(b["hidden_stems"][i], b["hidden_gods"][i], strict=False)
             for layer, pairs in (("visible", visible), ("hidden", hidden)):
                 for stem, god in pairs:
                     if god != "日主" and (not gods or god in gods):
@@ -41,6 +39,8 @@ def cross_check(data, topic):
             "relevant_gods": matches,
         }
     if "ziwei" in data:
+        from cast_bazi import BRANCHES
+
         z = data["ziwei"]
         palaces = z["palaces"]
         main = next(p for p in palaces if p["name"] == target)
@@ -76,6 +76,8 @@ def cross_check(data, topic):
 
 
 def partial(day, zone):
+    from cast_bazi import cast as cast_bazi
+
     # Sample both ends and all double hours. Report any year/month changes instead of choosing noon.
     start = datetime.strptime(day, "%Y-%m-%d")
     possible = []
@@ -95,6 +97,34 @@ def partial(day, zone):
 
 def cast(args):
     data = {"topic": args.topic}
+    if args.western or args.western_only:
+        from western import chart
+
+        if not args.birth:
+            raise ValueError("Western zodiac readings require --birth.")
+        if args.western_only and any(
+            x is not None
+            for x in (
+                args.question_time,
+                args.question_zone,
+                args.question_fold,
+                args.question_longitude,
+                args.as_of,
+            )
+        ):
+            raise ValueError(
+                "Use --western to combine a Western chart with Chinese timing options."
+            )
+        data["western"] = chart(
+            args.birth, args.zone, args.birth_fold, args.latitude, args.longitude
+        )
+        if args.western_only:
+            return data
+    elif args.latitude is not None:
+        raise ValueError("Use --western or --western-only with --latitude.")
+
+    import methods as m
+
     if not args.birth and not args.question_time:
         raise ValueError("Provide --birth or --question-time.")
     if not args.birth and (
@@ -127,7 +157,7 @@ def cast(args):
                 raise ValueError(
                     "Full birth charts require --gender female or male for traditional cycle direction."
                 )
-            t = m.local_time(args.birth, args.zone, args.birth_fold)
+            t = local_time(args.birth, args.zone, args.birth_fold)
             focus = (
                 date.fromisoformat(args.as_of)
                 if args.as_of
@@ -142,7 +172,7 @@ def cast(args):
         zone_name = args.question_zone or args.zone
         if not zone_name:
             raise ValueError("Provide --question-zone or --zone.")
-        qt = m.local_time(args.question_time, zone_name, args.question_fold)
+        qt = local_time(args.question_time, zone_name, args.question_fold)
         data["question_zone"] = zone_name
         data["qimen"] = m.boards(qt, args.question_longitude, args.method)
     data["comparison"] = cross_check(data, args.topic)
@@ -154,10 +184,28 @@ def parser():
     p.add_argument(
         "--birth", help="Local YYYY-MM-DD HH:MM or date only when time is unknown"
     )
+    western = p.add_mutually_exclusive_group()
+    western.add_argument(
+        "--western",
+        action="store_true",
+        help="Include a tropical Western chart with the Chinese reading",
+    )
+    western.add_argument(
+        "--western-only",
+        action="store_true",
+        help="Tropical zodiac only, without a gender requirement",
+    )
+    p.add_argument(
+        "--latitude",
+        type=float,
+        help="Birth latitude (+north) for Ascendant and Midheaven",
+    )
     p.add_argument("--zone", help="Birth IANA zone, e.g. Asia/Singapore")
     p.add_argument("--birth-fold", type=int, choices=(0, 1))
     p.add_argument(
-        "--longitude", type=float, help="Birth longitude (+east). Omit for clock time"
+        "--longitude",
+        type=float,
+        help="Birth longitude (+east) for Western angles and Chinese solar correction",
     )
     p.add_argument("--gender", choices=("female", "male"))
     p.add_argument("--as-of", help="Date for annual and decade overlays, YYYY-MM-DD")

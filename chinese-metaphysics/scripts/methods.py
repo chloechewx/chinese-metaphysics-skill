@@ -5,10 +5,10 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from threading import RLock
 from unittest.mock import patch
-from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 import cast_bazi as bz
 from cast_qimen import _import_qimen
+from chart_time import local_time  # noqa: F401 - preserve the original import for callers
 
 CLIMATE = json.loads(
     (Path(__file__).resolve().parents[1] / "references/climate.json").read_text(
@@ -17,31 +17,6 @@ CLIMATE = json.loads(
 )
 CST = timezone(timedelta(hours=8))
 BOARD_LOCK = RLock()
-
-
-def local_time(value, zone, fold=None):
-    try:
-        tz = ZoneInfo(zone)
-    except ZoneInfoNotFoundError:
-        raise ValueError(
-            f"Unknown time zone {zone}. Use an IANA name such as Asia/Singapore."
-        )
-    naive = datetime.strptime(value, "%Y-%m-%d %H:%M")
-    choices = [naive.replace(tzinfo=tz, fold=i) for i in (0, 1)]
-    valid = [
-        c
-        for c in choices
-        if c.astimezone(timezone.utc).astimezone(tz).replace(tzinfo=None) == naive
-    ]
-    if not valid:
-        raise ValueError(
-            f"{value} does not exist in {zone} because the clocks moved forward."
-        )
-    if valid[0].utcoffset() != valid[-1].utcoffset() and fold is None:
-        raise ValueError(
-            f"{value} occurs twice in {zone}. Choose fold 0 (first) or 1 (second)."
-        )
-    return choices[fold or 0]
 
 
 def corrected(dt, longitude):
@@ -222,7 +197,7 @@ def ziwei(dt, gender, focus):
     def overlay(layer):
         return {
             k: {"star": s, "natal_palace": locations.get(s)}
-            for k, s in zip("禄权科忌", layer.mutagen)
+            for k, s in zip("禄权科忌", layer.mutagen, strict=False)
         }
 
     return dict(
@@ -268,7 +243,9 @@ def boards(instant, longitude, method):
             q = Qimen(*dt.timetuple()[:5])
             if key == "maoshan":
                 term, ju, start = maoshan(instant, config)
-                with patch.object(config, "qimen_ju_name_chaibu", lambda *args: ju):
+                with patch.object(
+                    config, "qimen_ju_name_chaibu", lambda *args, ju=ju: ju
+                ):
                     board = q.pan(1)
                 board.update({"排盤方式": "茅山", "節氣": term, "term_start": start})
             else:

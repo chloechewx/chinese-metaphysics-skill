@@ -11,3 +11,7 @@ original edition or individual predictions.
 The Mao Shan option uses the [120-hour convention](https://divinationhub.tw/blog/qimen/calendars/maoshan-method.html)
 with the same rotating board engine used for Chai Bu and Zhi Run.
 See [methods](methods.md) for how the calculation handles transitions.
+
+## Western zodiac
+
+See [Western reading conventions and sources](western.md) for the Cafe Astrology guides, example charts, aspect orbs and astronomical coordinate conventions.

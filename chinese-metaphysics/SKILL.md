@@ -1,12 +1,12 @@
 ---
 name: chinese-metaphysics
-description: Cast and interpret Chinese metaphysics charts with verified deterministic calculation - BaZi (八字 Four Pillars), Zi Wei Dou Shu (紫微斗数 Purple Star), and Qi Men Dun Jia (奇门遁甲). Use this skill whenever the user asks for a BaZi reading, four pillars, day master, 用神, Zi Wei chart, purple star astrology, Qi Men divination, Chinese astrology, fortune reading from birth date/time, auspicious timing, luck pillars, annual forecast (流年), auspicious date selection (择日), a 吉日 or auspicious day, picking a date for a business opening (开市), wedding, move, or signing, or asks to verify a chart from another app or practitioner. Also use it when the user gives a birth date + time + place and asks about personality, career timing, or compatibility in a Chinese metaphysics context. NEVER cast these charts from memory - the calendar math fails silently; always run the scripts.
+description: Cast and explain BaZi (八字), Zi Wei Dou Shu (紫微斗数), Qi Men Dun Jia (奇门遁甲) and Western tropical zodiac charts. Use for Four Pillars, Day Master strength, useful gods (用神), luck cycles, Purple Star readings, Chinese zodiac compatibility, annual overlays, auspicious date selection (择日), and checking charts from other sources. Also use for English zodiac or star signs, Sun and Moon signs, Ascendant or rising sign, the Big Three, planetary placements, natal aspects or a joint Chinese and Western reading.
 license: MIT
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
-# Chinese Metaphysics (BaZi / Zi Wei Dou Shu / Qi Men Dun Jia)
+# Chinese Metaphysics and Western Zodiac
 
 Casting is deterministic and runs in code. Interpretation is classical and runs through the reference files. Never compute pillars, star placements, or shensha mentally — solar-term boundaries and hour conversions are exactly where mental arithmetic fails silently.
 
@@ -14,6 +14,7 @@ Casting is deterministic and runs in code. Interpretation is classical and runs 
 
 | Task | Script | Key flag |
 |------|--------|----------|
+| Western zodiac on its own or alongside Chinese charts | `scripts/read.py` | `--western-only` or `--western` |
 | Combined chart, school comparison or printable report | `scripts/read.py` | `--birth`, `--question-time` or both |
 | BaZi chart + luck pillars | `scripts/cast_bazi.py` | `--year YYYY` for annual overlay |
 | Zi Wei Dou Shu chart | `scripts/cast_ziwei.py` | `--time-index 0..12` for a known two-hour period |
@@ -27,6 +28,21 @@ Casting is deterministic and runs in code. Interpretation is classical and runs 
 Run from the directory containing this file. Use a Python 3.10 virtual environment
 and install the dependencies with `python -m pip install -r requirements.txt`.
 The pinned Qi Men libraries can require build tools on newer Python versions.
+
+## Western zodiac
+
+Read [the Western interpretation guide](references/western.md) for English sign meanings and examples. Use the tropical Sun sign for “English zodiac” or “star sign”. If “zodiac” alone is ambiguous, clarify whether the user means a Chinese animal or a Western sign. A Western-only calculation needs just `ephem` and `tzdata`, with no gender or Chinese calendar dependencies.
+
+~~~bash
+python scripts/read.py --western-only --birth 1990-05-15
+python scripts/read.py --western-only --birth "1990-05-15 14:30" --zone Asia/Singapore --latitude 1.29 --longitude 103.85
+~~~
+
+- A date alone gives a Sun sign or alternatives. Add the birth zone for possible Moon signs. If a placement changes during the day, report the uncertainty.
+- For timed charts use the birth zone and original recorded time. Coordinates are in degrees north and east, with negative values south or west. Supply both for the rising sign and Midheaven. Never apply solar-time correction to the Western birth moment.
+- For joint readings add `--western` and the birth coordinates to the normal birth command. Use `--western-only` to omit the Chinese charts. Leave both flags out for Chinese-only questions.
+- Identify relevant placements and explain how they interact in ordinary language. Follow the guide's exceptions. Do not infer houses or provide a daily forecast from the birth chart.
+- Use `--html PATH` or `--json PATH` only on request. Never submit personal information to a third-party calculator.
 
 ## Combined readings and reports
 

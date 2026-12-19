@@ -11,6 +11,7 @@ for reflection. The tests check software behavior, not predictive accuracy.
 
 ## What you can do
 
+- **Read the Western zodiac in English** on its own or alongside the Chinese charts. Includes all 12 tropical signs, Sun, Moon, rising sign, Midheaven, planetary placements and five major aspects.
 - **Compare all three charts** for career, wealth, relationships, study or a general reading
 - **Compare schools** using two BaZi strength checks and three Qi Men methods
 - **Export a report** as standalone HTML for printing or JSON for further analysis
@@ -63,6 +64,21 @@ Other common requests:
 - "Check compatibility: my chart vs someone born 1988-03-22"
 - "I have a chart from [insert Screenshot] — does it match yours?"
 
+## Western zodiac
+
+Ask Claude “What is my English zodiac sign? I was born on 15 May 1990.” For a Big Three reading, include the local birth time and birthplace. No gender is required for Western readings.
+
+~~~bash
+python scripts/read.py --western-only --birth 1990-05-15
+python scripts/read.py --western-only --birth "1990-05-15 14:30" --zone Asia/Singapore --latitude 1.29 --longitude 103.85 --html zodiac.html
+~~~
+
+A date alone gives the Sun sign or possible signs near a transition. A time zone narrows the range and adds possible Moon signs. The Ascendant and Midheaven require the time and both coordinates. The Western chart always uses the recorded birth moment. To include it in the combined example below, add `--western --latitude 1.29`.
+
+The [interpretation guide](chinese-metaphysics/references/western.md) draws on public [Cafe Astrology](https://cafeastrology.com/articles/how-to-read-natal-chart-report.html) guides and includes source links. Calculations run locally. The skill does not reproduce a hosted report or calculate houses or transits.
+
+For Western-only use, `python -m pip install ephem tzdata` is sufficient. For the full skill use the requirements file above.
+
 ## Combined chart example
 
 ~~~bash
@@ -85,7 +101,7 @@ python scripts/run_tests.py
 
 This runs the original chart and almanac checks plus the combined reading
 suite, including historical offsets, daylight-saving transitions, school
-comparisons and report output.
+comparisons and report output. Western tests compare placements against two published sample charts.
 
 ## Feedback & contributions
 
