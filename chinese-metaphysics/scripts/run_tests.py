@@ -112,7 +112,7 @@ print("== Zeri: date-selection almanac regression suite ==")
 out = run("test_zeri.py", [])
 check("zeri suite passes", out, "All zeri tests passed.")
 
-for suite in ("test_reading.py", "test_western.py"):
+for suite in ("test_reading.py", "test_western.py", "test_overlays.py"):
     print(f"== {suite} ==", flush=True)
     result = subprocess.run([sys.executable, os.path.join(HERE, suite)],
                             env=_UTF8_ENV, timeout=120)

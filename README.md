@@ -11,7 +11,7 @@ for reflection. The tests check software behavior, not predictive accuracy.
 
 ## What you can do
 
-- **Read the Western zodiac in English** on its own or alongside the Chinese charts. Includes all 12 tropical signs, Sun, Moon, rising sign, Midheaven, planetary placements and five major aspects.
+- **Read the Western zodiac in English** on its own or alongside the Chinese charts. Includes all 12 tropical signs, Sun, Moon, rising sign, Midheaven, planetary placements and five major aspects. Calculate houses, compare two birth charts and check transits at a chosen time.
 - **Compare all three charts** for career, wealth, relationships, study or a general reading
 - **Compare schools** using two BaZi strength checks and three Qi Men methods
 - **Export a report** as standalone HTML for printing or JSON for further analysis
@@ -75,9 +75,22 @@ python scripts/read.py --western-only --birth "1990-05-15 14:30" --zone Asia/Sin
 
 A date alone gives the Sun sign or possible signs near a transition. A time zone narrows the range and adds possible Moon signs. The Ascendant and Midheaven require the time and both coordinates. The Western chart always uses the recorded birth moment. To include it in the combined example below, add `--western --latitude 1.29`.
 
-The [interpretation guide](chinese-metaphysics/references/western.md) draws on public [Cafe Astrology](https://cafeastrology.com/articles/how-to-read-natal-chart-report.html) guides and includes source links. Calculations run locally. The skill does not reproduce a hosted report or calculate houses or transits.
+The [interpretation guide](chinese-metaphysics/references/western.md) draws on public [Cafe Astrology](https://cafeastrology.com/articles/how-to-read-natal-chart-report.html) guides and includes source links. Calculations run locally. The [guide to houses, synastry and transits](chinese-metaphysics/references/western-overlays.md) includes a worked example and explains how to check the reading.
 
 For Western-only use, `python -m pip install ephem tzdata` is sufficient. For the full skill use the requirements file above.
+
+### Houses, relationships and transits
+
+Ask Claude “Compare how we communicate. Show which placements support your reading and give us a question to try.” Provide each person's local birth date, time and place. For a transit reading, specify the moment and time zone too.
+
+~~~bash
+python scripts/read.py --western-only --birth "1990-05-15 14:30" --zone Asia/Singapore --latitude 1.29 --longitude 103.85 --partner-birth "1992-09-08 08:10" --partner-zone Europe/London --partner-latitude 51.51 --partner-longitude -0.13 --transit "2026-12-19 12:00" --transit-zone Asia/Singapore --topic relationships
+~~~
+
+- **Houses** appear automatically for timed births with both coordinates. The default is Placidus. Add `--house-system whole-sign` for Whole Sign. At polar latitudes, unavailable Placidus houses are omitted with a warning.
+- **Synastry** compares the two timed charts. Add the partner's coordinates to see the first person's planets in the partner's houses. The reverse overlay uses the first person's coordinates. Omit all `--partner-*` options for a single chart.
+- **Transits** compare the sky at one instant to the first birth chart, using a 2° limit. The transit zone defaults to the birth zone. Omit the transit options for natal charts alone. A snapshot cannot tell you when an event will occur.
+- Add `--html reading.html --json reading.json` for a private offline report and the supporting calculations. Both files can include both people's birth details.
 
 ## Combined chart example
 
@@ -101,7 +114,7 @@ python scripts/run_tests.py
 
 This runs the original chart and almanac checks plus the combined reading
 suite, including historical offsets, daylight-saving transitions, school
-comparisons and report output. Western tests compare placements against two published sample charts.
+comparisons and report output. Western tests compare positions and Placidus cusps against two published Cafe Astrology charts. They also check both directions of synastry, transit phases, missing data and whether explanations match the calculated contacts and houses.
 
 ## Feedback & contributions
 

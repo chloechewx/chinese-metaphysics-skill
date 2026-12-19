@@ -95,11 +95,69 @@ def partial(day, zone):
     }
 
 
+def western_chart(args):
+    from western import chart, synastry, transits
+    from western_reading import house_reflection, reflections
+
+    if not args.partner_birth and any(
+        v is not None
+        for v in (
+            args.partner_zone,
+            args.partner_fold,
+            args.partner_latitude,
+            args.partner_longitude,
+        )
+    ):
+        raise ValueError("Partner options require --partner-birth.")
+    if not args.transit and (
+        args.transit_zone is not None or args.transit_fold is not None
+    ):
+        raise ValueError("Transit options require --transit.")
+    if args.house_system and args.latitude is None and args.partner_latitude is None:
+        raise ValueError("A house system requires birth latitude and longitude.")
+    if (args.partner_birth or args.transit) and " " not in args.birth:
+        raise ValueError(
+            "Synastry and transits need a timed --birth and --zone. Use date-only readings separately for unknown times."
+        )
+    system = args.house_system or "placidus"
+    w = chart(
+        args.birth, args.zone, args.birth_fold, args.latitude, args.longitude, system
+    )
+    house_reflection(w, args.topic)
+    if args.partner_birth:
+        if " " not in args.partner_birth or not args.partner_zone:
+            raise ValueError(
+                "Synastry requires a timed --partner-birth and --partner-zone."
+            )
+        if (args.partner_latitude is None) != (args.partner_longitude is None):
+            raise ValueError(
+                "Provide both --partner-latitude and --partner-longitude or omit both."
+            )
+        partner = chart(
+            args.partner_birth,
+            args.partner_zone,
+            args.partner_fold,
+            args.partner_latitude,
+            args.partner_longitude,
+            system,
+        )
+        house_reflection(partner, args.topic)
+        w["partner"] = partner
+        w["synastry"] = synastry(w, partner)
+        w["synastry"]["reflections"] = reflections(w["synastry"])
+    if args.transit:
+        if " " not in args.transit:
+            raise ValueError("Use --transit 'YYYY-MM-DD HH:MM' for a specific instant.")
+        w["transits"] = transits(
+            w, args.transit, args.transit_zone or args.zone, args.transit_fold
+        )
+        w["transits"]["reflections"] = reflections(w["transits"], transit=True)
+    return w
+
+
 def cast(args):
     data = {"topic": args.topic}
     if args.western or args.western_only:
-        from western import chart
-
         if not args.birth:
             raise ValueError("Western zodiac readings require --birth.")
         if args.western_only and any(
@@ -115,13 +173,15 @@ def cast(args):
             raise ValueError(
                 "Use --western to combine a Western chart with Chinese timing options."
             )
-        data["western"] = chart(
-            args.birth, args.zone, args.birth_fold, args.latitude, args.longitude
-        )
+        data["western"] = western_chart(args)
         if args.western_only:
             return data
-    elif args.latitude is not None:
-        raise ValueError("Use --western or --western-only with --latitude.")
+    elif any(
+        v is not None
+        for k, v in vars(args).items()
+        if k.startswith(("partner_", "transit")) or k in ("latitude", "house_system")
+    ):
+        raise ValueError("Use --western or --western-only for Western chart options.")
 
     import methods as m
 
@@ -200,6 +260,27 @@ def parser():
         type=float,
         help="Birth latitude (+north) for Ascendant and Midheaven",
     )
+    p.add_argument(
+        "--house-system",
+        choices=("placidus", "whole-sign"),
+        help="Houses for timed charts with coordinates (default Placidus)",
+    )
+    p.add_argument(
+        "--partner-birth", help="Second person's local YYYY-MM-DD HH:MM for synastry"
+    )
+    p.add_argument("--partner-zone", help="Second person's IANA birth zone")
+    p.add_argument(
+        "--partner-latitude", type=float, help="Second person's latitude (+north)"
+    )
+    p.add_argument(
+        "--partner-longitude", type=float, help="Second person's longitude (+east)"
+    )
+    p.add_argument("--partner-fold", type=int, choices=(0, 1))
+    p.add_argument(
+        "--transit", help="Local YYYY-MM-DD HH:MM for transits to the first natal chart"
+    )
+    p.add_argument("--transit-zone", help="Transit IANA time zone, defaults to --zone")
+    p.add_argument("--transit-fold", type=int, choices=(0, 1))
     p.add_argument("--zone", help="Birth IANA zone, e.g. Asia/Singapore")
     p.add_argument("--birth-fold", type=int, choices=(0, 1))
     p.add_argument(

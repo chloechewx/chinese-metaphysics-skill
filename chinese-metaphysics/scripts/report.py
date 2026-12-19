@@ -10,7 +10,7 @@ small,.muted{color:#516960;font-size:14px}label{font:600 12px system-ui;letter-s
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:18px 0}article{background:#e2ebe1;border-radius:5px;padding:12px;text-align:center}
 article b{display:block;font:normal 32px Georgia,'SimSun',serif;margin:6px 0}article:nth-child(3){background:#174a41;color:white}
 aside{padding:14px 18px;background:#f2e7d7;border-left:3px solid #a94d30;margin:16px 0}summary{font-weight:600;cursor:pointer;padding:11px 0}
-table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}td,th{padding:9px 5px;border-bottom:1px solid #ccd3c9}
+table{overflow-wrap:anywhere;width:100%;border-collapse:collapse;font-size:14px;text-align:left}td,th{padding:9px 5px;border-bottom:1px solid #ccd3c9}
 details{border-top:1px solid #c7d0c6;margin-top:12px}p{margin:10px 0}footer{padding-top:18px;font-size:13px;color:#516960}
 .nine{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.nine div{background:#e2ebe1;padding:10px;text-align:center}.nine .focus{background:#174a41;color:white}
 .nine strong{display:block;font-size:18px}.nine span{font-size:13px}button{font:inherit;color:inherit;background:none;border:1px solid #829589;border-radius:30px;padding:6px 14px;cursor:pointer;float:right}
@@ -86,8 +86,114 @@ def table(headers, rows):
     )
 
 
-def western_section(w):
-    title = "<section><label>Western zodiac · Tropical</label>"
+def reflection(note):
+    return (
+        "<p><b>"
+        + escape(note["evidence"])
+        + "</b><br>"
+        + escape(note["reading"])
+        + " "
+        + escape(note["question"])
+        + "</p>"
+    )
+
+
+def warnings(section):
+    return "".join("<aside>" + escape(msg) + "</aside>" for msg in section["warnings"])
+
+
+def house_section(w):
+    if "houses" not in w:
+        return ""
+    rows = [
+        (h["number"], h["theme"], f"{h['degree_in_sign']:.3f}° {h['sign']}")
+        for h in w["houses"]
+    ]
+    return (
+        "<h3>"
+        + escape(w["house_system"].replace("-", " ").title())
+        + " houses</h3>"
+        + reflection(w["house_reflection"])
+        + "<details><summary>All twelve houses and their starting points</summary>"
+        + table(["House", "Area of life", "Cusp"], rows)
+        + "</details>"
+    )
+
+
+def contacts(section, transit=False):
+    text = "<p>Orb measures how far the angle is from exact. A smaller number means a closer match.</p>"
+    text += "".join(reflection(r) for r in section["reflections"])
+    if not section["aspects"]:
+        return text + "<p>No major aspects within the selected limits.</p>"
+    headers = ["Moving", "Natal A"] if transit else ["Person A", "Person B"]
+    headers += ["Aspect", "Orb"]
+    if transit:
+        headers.append("Phase")
+    rows = []
+    for hit in section["aspects"]:
+        row = [*hit["bodies"], hit["aspect"], f"{hit['orb']:.3f}°"]
+        if transit:
+            row.append(hit["phase"])
+        rows.append(row)
+    return (
+        text
+        + "<details><summary>All contacts · closest first</summary>"
+        + table(headers, rows)
+        + "</details>"
+    )
+
+
+def synastry_section(w):
+    s = w["synastry"]
+    text = (
+        "<section><label>Relationship synastry</label><h2>How the charts interact</h2>"
+        "<p>These are questions to explore together. No single contact determines compatibility.</p>"
+    ) + contacts(s)
+    for key, label, frame in (
+        ("a_in_b", "A in B", w["partner"]),
+        ("b_in_a", "B in A", w),
+    ):
+        if key in s:
+            rows = [
+                (name, n, frame["houses"][n - 1]["theme"]) for name, n in s[key].items()
+            ]
+            text += (
+                f"<details><summary>{label} · {label[0]}’s planets in {label[-1]}’s houses</summary>"
+                + table(["Planet", "House", "Area of life"], rows)
+                + "</details>"
+            )
+    return text + warnings(s) + "</section>"
+
+
+def transit_section(t):
+    text = (
+        "<section><label>Planetary transits · first birth chart</label><h2>"
+        + escape(t["clock"].replace("T", " "))
+        + " · "
+        + escape(t["zone"])
+        + "</h2>"
+        "<p>This snapshot uses a 2° limit. Applying means the angle is getting closer to exact. Separating means it is moving away. A planet can change direction before an exact contact.</p>"
+    )
+    rows = [
+        (
+            name,
+            f"{p['degree_in_sign']:.3f}° {p['sign']}",
+            p["motion"],
+            p.get("house", "—"),
+        )
+        for name, p in t["placements"].items()
+    ]
+    return (
+        text
+        + contacts(t, True)
+        + table(["Planet", "Position", "Motion", "Natal house"], rows)
+        + warnings(t)
+        + "</section>"
+    )
+
+
+def western_section(w, person=""):
+    title = "<section><label>Western zodiac · Tropical" + person + "</label>"
     if "possible_signs" in w:
         names = w["possible_signs"]
         title += "<h2>" + " or ".join(names["Sun"]) + " Sun</h2>"
@@ -116,7 +222,7 @@ def western_section(w):
         )
         title += "<p>" + escape(w["clock"]) + " · " + escape(w["zone"]) + "</p>"
         title += table(
-            ["Point", "Sign", "Degree", "Element", "Mode"],
+            ["Point", "Sign", "Degree", "Element", "Mode", "House"],
             [
                 (
                     name,
@@ -124,10 +230,12 @@ def western_section(w):
                     f"{p['degree_in_sign']:.3f}°",
                     p["element"],
                     p["modality"],
+                    p.get("house", "—"),
                 )
                 for name, p in points.items()
             ],
         )
+        title += house_section(w)
         if w["aspects"]:
             title += (
                 "<details><summary>Major aspects · closest first</summary>"
@@ -294,7 +402,13 @@ def render(data):
             + "</details></section>"
         )
     if "western" in data:
-        out.append(western_section(data["western"]))
+        w = data["western"]
+        out.append(western_section(w, " · Person A" if "partner" in w else ""))
+        if "partner" in w:
+            out.append(western_section(w["partner"], " · Person B"))
+            out.append(synastry_section(w))
+        if "transits" in w:
+            out.append(transit_section(w["transits"]))
     if "qimen" in data:
         q = data["qimen"]
         out.append(

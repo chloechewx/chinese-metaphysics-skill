@@ -8,8 +8,8 @@
     {
       "name": "chinese-metaphysics",
       "source": "./chinese-metaphysics",
-      "description": "Cast and interpret BaZi, Zi Wei Dou Shu, Qi Men Dun Jia and the Western zodiac charts with deterministic Python scripts",
-      "version": "1.3.0",
+      "description": "Cast and interpret BaZi, Zi Wei Dou Shu, Qi Men Dun Jia and Western tropical charts with houses, relationship synastry and planetary transits",
+      "version": "1.4.0",
       "license": "MIT",
       "category": "productivity",
       "tags": ["chinese-astrology", "bazi", "ziwei", "qimen", "metaphysics", "western-astrology"]

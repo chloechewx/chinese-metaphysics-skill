@@ -104,7 +104,14 @@ class Western(unittest.TestCase):
         )
         w = run(*args, "--western-only")["western"]
         self.assertNotIn("Ascendant", w["placements"])
-        self.assertEqual(d["western"]["placements"]["Moon"], w["placements"]["Moon"])
+        self.assertNotIn("house", w["placements"]["Moon"])
+        timed = run(
+            *args, "--western-only", "--longitude", "103.85", "--latitude", "1.29"
+        )["western"]
+        self.assertEqual(d["western"], timed)
+        self.assertEqual(
+            timed["placements"]["Moon"], {**w["placements"]["Moon"], "house": 5}
+        )
         self.assertEqual(d["western"]["utc"], "2000-05-05T15:20:00+00:00")
         self.assertTrue(d["bazi"]["chart_time"].startswith("2000-05-05T22:18"))
         self.assertIn("Taurus", render(d))

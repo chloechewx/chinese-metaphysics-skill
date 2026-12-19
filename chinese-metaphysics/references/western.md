@@ -42,7 +42,7 @@ For combined readings, label the Western observation separately. If the other ch
 
 ## Method and sources
 
-The calculator uses the recorded local birth instant converted to UTC, even when BaZi uses apparent solar time. [PyEphem](https://rhodesmill.org/pyephem/position) supplies apparent geocentric coordinates, converted to ecliptic longitude of date. The angles use local sidereal time and mean obliquity. Values near a sign boundary are sensitive to timing and ephemeris precision. No house cusps, transits or synastry are calculated.
+The calculator uses the recorded local birth instant converted to UTC, even when BaZi uses apparent solar time. [PyEphem](https://rhodesmill.org/pyephem/position) supplies apparent geocentric coordinates, converted to ecliptic longitude of date. The angles use local sidereal time and mean obliquity. Values near a sign boundary are sensitive to timing and ephemeris precision. See [houses, synastry and transits](western-overlays.md) for additional calculations, interpretation examples and limits.
 
 The following public Cafe Astrology pages informed this original guide. No birth details are sent to the site.
 

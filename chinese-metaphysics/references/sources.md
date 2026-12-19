@@ -14,4 +14,4 @@ See [methods](methods.md) for how the calculation handles transitions.
 
 ## Western zodiac
 
-See [Western reading conventions and sources](western.md) for the Cafe Astrology guides, example charts, aspect orbs and astronomical coordinate conventions.
+See [Western reading conventions and sources](western.md) for the Cafe Astrology guides, example charts, aspect orbs and astronomical coordinate conventions. See [houses, synastry and transits](western-overlays.md) for the additional guides, local conventions and a worked example.

@@ -1,9 +1,9 @@
 ---
 name: chinese-metaphysics
-description: Cast and explain BaZi (八字), Zi Wei Dou Shu (紫微斗数), Qi Men Dun Jia (奇门遁甲) and Western tropical zodiac charts. Use for Four Pillars, Day Master strength, useful gods (用神), luck cycles, Purple Star readings, Chinese zodiac compatibility, annual overlays, auspicious date selection (择日), and checking charts from other sources. Also use for English zodiac or star signs, Sun and Moon signs, Ascendant or rising sign, the Big Three, planetary placements, natal aspects or a joint Chinese and Western reading.
+description: Cast and explain BaZi (八字), Zi Wei Dou Shu (紫微斗数), Qi Men Dun Jia (奇门遁甲) and Western tropical zodiac charts. Use for Four Pillars, Day Master strength, useful gods (用神), luck cycles, Purple Star readings, Chinese zodiac compatibility, annual overlays, auspicious date selection (择日), and checking charts from other sources. Also use for English zodiac or star signs, Sun and Moon signs, Ascendant or rising sign, the Big Three, planetary placements, natal aspects, astrological houses, relationship synastry, planetary transits or a joint Chinese and Western reading.
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Chinese Metaphysics and Western Zodiac
@@ -20,7 +20,7 @@ Casting is deterministic and runs in code. Interpretation is classical and runs 
 | Zi Wei Dou Shu chart | `scripts/cast_ziwei.py` | `--time-index 0..12` for a known two-hour period |
 | Qi Men Dun Jia divination | `scripts/cast_qimen.py` | use question time, not birth time |
 | Date selection almanac (择日) | `scripts/cast_zeri.py` | `--natal 亥,亥,辰,巳` cross-refs the natal chart; `--hours` for 時辰 detail |
-| Compatibility check | `scripts/check_compat.py` | always use this; never reason from one branch |
+| Chinese branch compatibility | `scripts/check_compat.py` | always use this; never reason from one branch |
 | Verify all engines (post-change) | `scripts/run_tests.py` | reference charts, 择日 almanac and combined readings |
 
 ## Setup
@@ -39,10 +39,21 @@ python scripts/read.py --western-only --birth "1990-05-15 14:30" --zone Asia/Sin
 ~~~
 
 - A date alone gives a Sun sign or alternatives. Add the birth zone for possible Moon signs. If a placement changes during the day, report the uncertainty.
-- For timed charts use the birth zone and original recorded time. Coordinates are in degrees north and east, with negative values south or west. Supply both for the rising sign and Midheaven. Never apply solar-time correction to the Western birth moment.
+- For timed charts use the birth zone and original recorded time. Coordinates are in degrees north and east, with negative values south or west. Supply both for the rising sign, Midheaven and houses. Never apply solar-time correction to the Western birth moment.
 - For joint readings add `--western` and the birth coordinates to the normal birth command. Use `--western-only` to omit the Chinese charts. Leave both flags out for Chinese-only questions.
-- Identify relevant placements and explain how they interact in ordinary language. Follow the guide's exceptions. Do not infer houses or provide a daily forecast from the birth chart.
+- Explain the placements in ordinary language. For houses, Western compatibility or timing, read [houses, synastry and transits](references/western-overlays.md). Name the evidence, give a plausible everyday example and invite the user to check it. Treat generated reflections as prompts. Read all warnings before interpreting.
 - Use `--html PATH` or `--json PATH` only on request. Never submit personal information to a third-party calculator.
+
+### Houses, synastry and transits
+
+~~~bash
+python scripts/read.py --western-only --birth "1990-05-15 14:30" --zone Asia/Singapore --latitude 1.29 --longitude 103.85 --partner-birth "1992-09-08 08:10" --partner-zone Europe/London --partner-latitude 51.51 --partner-longitude -0.13 --transit "2026-12-19 12:00" --transit-zone Asia/Singapore --topic relationships
+~~~
+
+- Timed births with coordinates include twelve Placidus houses by default. Use `--house-system whole-sign` when requested. Check the system and any uncertain cusps. Omit houses without reliable coordinates and time.
+- For synastry add the partner's local time and own zone. Coordinates enable overlays into that person's houses. Keep A and B distinct. Without either time, run separate date-only readings. Do not invent noon or a match score.
+- For a transit snapshot supply `--transit` with the time and `--transit-zone` (defaults to the birth zone). The target is always A. Use `--partner-fold` or `--transit-fold` to resolve repeated local hours. Chinese `--as-of` and Qi Men times are independent.
+- Use only the options needed. The partner and transit groups work separately or together. Both require timed births for the people being read.
 
 ## Combined readings and reports
 
@@ -102,7 +113,7 @@ Use only stars, gods, and interactions present in script output. Never invent sh
 | BaZi | `references/bazi_reading.md` |
 | Zi Wei Dou Shu | `references/ziwei_and_qimen_reading.md` |
 | Qi Men Dun Jia | `references/ziwei_and_qimen_reading.md` |
-| Compatibility | `references/bazi_reading.md` (compatibility section) |
+| Chinese branch compatibility | `references/bazi_reading.md` (compatibility section) |
 | Boundary / school forks | `references/methodology_forks.md` |
 
 ### Step 4: Disclose forks
