@@ -3,7 +3,7 @@ name: chinese-metaphysics
 description: Cast and interpret Chinese metaphysics charts with verified deterministic calculation - BaZi (八字 Four Pillars), Zi Wei Dou Shu (紫微斗数 Purple Star), and Qi Men Dun Jia (奇门遁甲). Use this skill whenever the user asks for a BaZi reading, four pillars, day master, 用神, Zi Wei chart, purple star astrology, Qi Men divination, Chinese astrology, fortune reading from birth date/time, auspicious timing, luck pillars, annual forecast (流年), auspicious date selection (择日), a 吉日 or auspicious day, picking a date for a business opening (开市), wedding, move, or signing, or asks to verify a chart from another app or practitioner. Also use it when the user gives a birth date + time + place and asks about personality, career timing, or compatibility in a Chinese metaphysics context. NEVER cast these charts from memory - the calendar math fails silently; always run the scripts.
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Chinese Metaphysics (BaZi / Zi Wei Dou Shu / Qi Men Dun Jia)
@@ -14,36 +14,45 @@ Casting is deterministic and runs in code. Interpretation is classical and runs 
 
 | Task | Script | Key flag |
 |------|--------|----------|
+| Combined chart, school comparison or printable report | `scripts/read.py` | `--birth`, `--question-time` or both |
 | BaZi chart + luck pillars | `scripts/cast_bazi.py` | `--year YYYY` for annual overlay |
-| Zi Wei Dou Shu chart | `scripts/cast_ziwei.py` | `--time-index 0..12` if birth time unknown |
+| Zi Wei Dou Shu chart | `scripts/cast_ziwei.py` | `--time-index 0..12` for a known two-hour period |
 | Qi Men Dun Jia divination | `scripts/cast_qimen.py` | use question time, not birth time |
 | Date selection almanac (择日) | `scripts/cast_zeri.py` | `--natal 亥,亥,辰,巳` cross-refs the natal chart; `--hours` for 時辰 detail |
 | Compatibility check | `scripts/check_compat.py` | always use this; never reason from one branch |
-| Verify all engines (post-change) | `scripts/run_tests.py` | gold-chart assertions plus the 择日 almanac suite |
+| Verify all engines (post-change) | `scripts/run_tests.py` | reference charts, 择日 almanac and combined readings |
 
-## Prerequisites (once per session)
+## Setup
 
-```bash
-pip install lunar-python py-iztro --break-system-packages          # BaZi + Zi Wei
-pip install kinqimen --break-system-packages                       # Qi Men
-pip install --upgrade --force-reinstall ephem --break-system-packages  # fixes kinqimen
-```
+Run from the directory containing this file. Use a Python 3.10 virtual environment
+and install the dependencies with `python -m pip install -r requirements.txt`.
+The pinned Qi Men libraries can require build tools on newer Python versions.
 
-> The ephem reinstall is required: kinqimen pins a stale ephem whose binary is broken on Python 3.12 (PyUnicode_GET_SIZE error). The pip warning about the version conflict is harmless. `cast_qimen.py` also contains a `sys.path` workaround for kinqimen's broken internal import — do not remove it.
+## Combined readings and reports
 
-## Required Inputs
+Use `read.py` for a combined reading, a school comparison or an export.
+For a birth chart, collect the Gregorian birth date, local time, place and
+gender convention for the traditional cycles. Resolve the place to an IANA
+zone and longitude in degrees east. State the location and offset used.
+For a lunar date, confirm the leap month and convert it first.
 
-Before casting, confirm you have all of the following:
+~~~bash
+python scripts/read.py --birth "2000-05-05 23:20" --zone Asia/Singapore --longitude 103.85 --gender female --as-of 2026-06-09 --topic career
+python scripts/read.py --question-time "2026-06-09 10:20" --question-zone Asia/Singapore --method all
+~~~
 
-- [ ] Birth date (`YYYY-MM-DD`)
-- [ ] Birth time (`HH:MM`) — if unknown, BaZi runs on three pillars with reduced confidence; Zi Wei cannot run at all; say so
-- [ ] Birth place (city is enough — you need its longitude and timezone meridian)
-- [ ] Gender (required for luck-pillar direction and Zi Wei casting)
-- [ ] For Qi Men: use the moment the question is asked, not the birth time
+- Combine these options for a joint reading. Use the time and place of the question for Qi Men. For “now” read the clock in the question zone. Never assume the question occurred at birth.
+- For an unknown birth time, use `--birth YYYY-MM-DD --zone ZONE` alone. Give the possible three pillars and skip precise timing, strength and Zi Wei.
+- Omitting longitude selects clock time. Use `--question-longitude` separately for a solar-time question. For a repeated hour clarify the earlier (0) or later (1) occurrence before supplying `--birth-fold` or `--question-fold`.
+- Select `--topic general|career|wealth|relationships|study`. Compare the two strength checks and the requested Qi Men methods (`all`, `chaibu`, `zhirun`, `maoshan`). Read [calculation conventions](references/methods.md) and any warnings. A null useful stem means the rules leave the choice open. Explain the climate conditions before interpreting a candidate.
+- Use `comparison` to identify relevant visible and hidden stems, palace groups and gates or deities. Distinguish direct placements from borrowed stars. Describe disagreements explicitly. Avoid forcing agreement or treating the month theme as a complete pattern analysis.
+- The default output is JSON on stdout. Save `--html PATH` or `--json PATH` only when requested. Both contain personal information. Reuse the chart for follow-ups unless inputs change.
 
-**Location to coordinates:** UTC+8 → meridian 120; UTC+9 → meridian 135, etc. Pass both longitude and meridian to the scripts — they apply true solar time correction internally.
+## Single-system commands
 
-## Workflow
+The individual birth scripts use longitude and a time-zone meridian.
+For UTC+8 use 120 degrees, for UTC+9 use 135. Include the actual offset
+at birth. The Qi Men script uses the question time and its own location.
 
 ### Step 1: Cast
 
@@ -102,7 +111,7 @@ When the user brings a chart from another app or practitioner, reproduce it with
 
 **Known external engines (audited June 2026):**
 - **Engine A** (solar time school) — matches our defaults exactly
-- **Engine B** (clock time school) — matches our `--no-solar-correction` mode; solar-term boundaries are ephemeris-grade and trustworthy
+- **Engine B** (clock time school) — matches the standalone scripts’ `--no-solar-correction` mode; solar-term boundaries are ephemeris-grade and trustworthy
 - **Engine C** (open-source Zi Wei) — do not use for casting; has a buggy auxiliary-star engine (misplaces 擎羊陀羅左輔右弼火星鈴星天魁, omits 祿存)
 
 ## Testing
@@ -113,7 +122,7 @@ Run after any script change or environment change (library upgrades):
 python scripts/run_tests.py
 ```
 
-Verifies all engines against a gold chart validated against a professional engine, and runs the date-selection almanac suite (`test_zeri.py`, 20 checks). Every case must pass.
+Runs the reference chart checks, the date-selection almanac suite and the combined reading tests.
 
 ## Honesty Requirements (non-negotiable)
 

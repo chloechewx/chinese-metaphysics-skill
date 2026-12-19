@@ -1,0 +1,5 @@
+# Tested with CPython 3.10. kinqimen pins ephem and sxtwl.
+lunar-python==1.5.0
+py-iztro==0.1.5
+kinqimen==0.0.6.6
+tzdata

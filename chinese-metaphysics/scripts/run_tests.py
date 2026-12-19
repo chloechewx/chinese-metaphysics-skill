@@ -112,6 +112,12 @@ print("== Zeri: date-selection almanac regression suite ==")
 out = run("test_zeri.py", [])
 check("zeri suite passes", out, "All zeri tests passed.")
 
+print("== Combined readings, time zones and reports ==", flush=True)
+result = subprocess.run([sys.executable, os.path.join(HERE, "test_reading.py")],
+                        env=_UTF8_ENV, timeout=120)
+if result.returncode:
+    FAILURES.append(f"Combined reading suite exited {result.returncode}")
+
 print()
 if FAILURES:
     print(f"{len(FAILURES)} FAILURE(S):")

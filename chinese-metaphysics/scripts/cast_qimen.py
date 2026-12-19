@@ -8,9 +8,8 @@ Usage:
 Methods: 1 = 拆补 (default), 2 = 置闰. Both are real schools; see
 references/methodology_forks.md.
 
-Requires (note the ephem pin conflict is harmless -- upgrade anyway):
-    pip install kinqimen --break-system-packages
-    pip install --upgrade --force-reinstall ephem --break-system-packages
+Install requirements.txt in a Python 3.10 virtual environment.
+Use read.py --method maoshan for the solar-term-based alternative.
 
 kinqimen 0.0.6.x has a broken internal absolute import ("import config"),
 so its package directory must be added to sys.path before importing.
@@ -24,9 +23,7 @@ def _import_qimen():
     import importlib.util
     spec = importlib.util.find_spec("kinqimen")
     if spec is None:
-        sys.exit("Missing dependency. Run:\n"
-                 "  pip install kinqimen --break-system-packages\n"
-                 "  pip install --upgrade --force-reinstall ephem --break-system-packages")
+        sys.exit("Missing kinqimen. Install requirements.txt in a Python 3.10 environment.")
     import os
     pkg_dir = os.path.dirname(spec.origin)
     if pkg_dir not in sys.path:
@@ -34,9 +31,7 @@ def _import_qimen():
     try:
         from kinqimen import Qimen
     except ImportError as e:
-        sys.exit(f"kinqimen import failed ({e}). If the error mentions ephem or "
-                 "PyUnicode_GET_SIZE, run: pip install --upgrade --force-reinstall "
-                 "ephem --break-system-packages")
+        sys.exit(f"kinqimen import failed ({e}). Check the Python 3.10 setup in SKILL.md.")
     return Qimen
 
 

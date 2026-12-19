@@ -35,7 +35,7 @@ travel, past chats, or other notes) -- it contaminates the reading.
    attachment -- the knot of the chart). The palace holding 化忌 is where
    the user ruminates; name it carefully and constructively.
 4. Triangle (三方四正): a palace is read with its trine palaces and
-   opposite. Career = Life + Career + Wealth + Travel as a system.
+   opposite. Career = Life + Career + Wealth + Spouse as a system.
 5. Decades (大限): the active decade palace becomes a second Life palace
    overlaying the natal chart. Note which natal stars and transformations
    it activates. Annual (流年) overlays likewise for year questions.
@@ -75,7 +75,7 @@ where the reader tends to over-focus, not a curse.
 
 ### The area asked about
 Read the relevant palace as a system with its trine and opposite palaces
-(三方四正) -- e.g. career = Life + Career + Wealth + Travel together.
+(三方四正) -- e.g. career = Life + Career + Wealth + Spouse together.
 
 ### Timing
 Only when asked. The active decade (大限) becomes a second Life palace; say

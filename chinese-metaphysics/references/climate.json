@@ -1,0 +1,1751 @@
+{
+  "甲|寅": {
+    "general": [
+      "丙",
+      "癸"
+    ],
+    "conditional": [
+      "庚",
+      "戊"
+    ],
+    "note": "初春丙癸并论；庚限木局或木旺，戊限水局，不是仅凭寅月便全部取用。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷二·论木 / 春月之木",
+      "卷二·论木 / 正月甲木"
+    ]
+  },
+  "甲|卯": {
+    "general": [
+      "庚"
+    ],
+    "conditional": [
+      "丙",
+      "丁",
+      "戊",
+      "己"
+    ],
+    "note": "月段以庚及财资杀为主；丙来自春初温暖总论，不能与庚并列为卯月固定首选；戊己应核查财与全局。",
+    "status": "partially_supported",
+    "sections": [
+      "卷二·论木 / 春月之木",
+      "卷二·论木 / 正月甲木",
+      "卷二·论木 / 二月甲木"
+    ]
+  },
+  "甲|辰": {
+    "general": [
+      "庚",
+      "壬"
+    ],
+    "conditional": [
+      "丁",
+      "癸"
+    ],
+    "note": "先庚后壬；丁仅在支成金局时取，不能当普遍备选；壬癸破火另须丙火条件。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷二·论木 / 三月甲木"
+    ]
+  },
+  "甲|巳": {
+    "general": [
+      "癸",
+      "丁"
+    ],
+    "conditional": [
+      "庚",
+      "壬"
+    ],
+    "note": "正文先癸后丁，庚参与配合；庚太多反受病，壬为该条件下的调节。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷二·论木 / 四月甲木"
+    ]
+  },
+  "甲|午": {
+    "general": [
+      "癸",
+      "丁"
+    ],
+    "conditional": [
+      "庚"
+    ],
+    "note": "五月先癸后丁、庚次；木盛先庚及庚盛先丁是另一个条件分支。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷二·论木 / 四月甲木"
+    ]
+  },
+  "甲|未": {
+    "general": [
+      "丁",
+      "庚"
+    ],
+    "conditional": [
+      "癸"
+    ],
+    "note": "六月正文先丁后庚并说无癸亦可；旧表癸列首用，遗漏月份及木盛/庚盛的条件差别。",
+    "status": "conflicts_with_text",
+    "sections": [
+      "卷二·论木 / 四月甲木"
+    ]
+  },
+  "甲|申": {
+    "general": [
+      "丁",
+      "庚"
+    ],
+    "conditional": [
+      "壬",
+      "戊"
+    ],
+    "note": "七月丁为尊、庚次；壬水及戊制水有条件，所引段落未支持旧表丙作为固定次用。",
+    "status": "partially_supported",
+    "sections": [
+      "卷二·论木 / 三秋甲木",
+      "卷二·论木 / 七月甲木"
+    ]
+  },
+  "甲|酉": {
+    "general": [
+      "丁",
+      "丙",
+      "庚"
+    ],
+    "conditional": [],
+    "note": "通常丁先、丙次、庚再次；支成木局且透比劫时反取庚先、丁次。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷二·论木 / 八月甲木"
+    ]
+  },
+  "甲|戌": {
+    "general": [
+      "丁",
+      "癸"
+    ],
+    "conditional": [
+      "壬",
+      "庚",
+      "戊"
+    ],
+    "note": "月段含丁壬癸及端用丁癸两种叙述；木多取庚、水制伤官等须分开，不能视为单一无条件处方。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷二·论木 / 九月甲木"
+    ]
+  },
+  "甲|亥": {
+    "general": [
+      "庚",
+      "丁"
+    ],
+    "conditional": [
+      "丙",
+      "戊"
+    ],
+    "note": "庚丁为要、丙次；忌壬泛身时才须戊制，不能把戊无条件定为喜神。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷二·论木 / 十月甲木"
+    ]
+  },
+  "甲|子": {
+    "general": [
+      "丁",
+      "庚"
+    ],
+    "conditional": [
+      "丙",
+      "戊",
+      "己"
+    ],
+    "note": "丁先庚后，丙佐；癸伤丁时戊己救，壬重无丁时丙的作用另论。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷二·论木 / 十一月甲木"
+    ]
+  },
+  "甲|丑": {
+    "general": [
+      "庚",
+      "丁"
+    ],
+    "conditional": [],
+    "note": "先庚劈甲引丁是操作顺序，末段又强调丁不可少；旧表丁庚有解释空间，但当月段未支持丙固定次用。",
+    "status": "partially_supported",
+    "sections": [
+      "卷二·论木 / 十二月甲木"
+    ]
+  },
+  "乙|寅": {
+    "general": [
+      "丙",
+      "癸"
+    ],
+    "conditional": [],
+    "note": "丙先癸次；丙多乏癸与丙少癸多均须辨，不能只检查二字出现。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷二·论木 / 三春乙木",
+      "卷二·论木 / 正月乙木"
+    ]
+  },
+  "乙|卯": {
+    "general": [
+      "丙",
+      "癸"
+    ],
+    "conditional": [],
+    "note": "丙君癸臣；须核庚透、辰库、水多困丙以及化合，不把二字齐全直接当结果。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷二·论木 / 二月乙木"
+    ]
+  },
+  "乙|辰": {
+    "general": [
+      "癸",
+      "丙"
+    ],
+    "conditional": [
+      "戊",
+      "己"
+    ],
+    "note": "先癸后丙；戊限水局或水多制水，己亦只在特定水多条件下讨论。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷二·论木 / 三月乙木"
+    ]
+  },
+  "乙|巳": {
+    "general": [
+      "癸"
+    ],
+    "conditional": [
+      "丙",
+      "庚",
+      "辛"
+    ],
+    "note": "专取癸、丙酌用，庚辛佐癸且须辛透为清；旧表漏辛并把丙与癸同列，不能代表完整条件顺序。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷二·论木 / 三夏乙木",
+      "卷二·论木 / 四月乙木",
+      "卷二·论木 / 六月乙木"
+    ]
+  },
+  "乙|午": {
+    "general": [
+      "癸"
+    ],
+    "conditional": [
+      "丙",
+      "庚",
+      "辛"
+    ],
+    "note": "上半月用癸，下半月丙癸；柱多金水先丙，其余先癸。月份单键无法决定这个分支。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷二·论木 / 三夏乙木",
+      "卷二·论木 / 五月乙木",
+      "卷二·论木 / 六月乙木"
+    ]
+  },
+  "乙|未": {
+    "general": [
+      "癸"
+    ],
+    "conditional": [
+      "丙",
+      "甲",
+      "庚",
+      "辛"
+    ],
+    "note": "丙优先限柱多金水；戊己混杂需甲制，夏月总结癸主丙酌庚辛次，旧表并列不能取代条件。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷二·论木 / 六月乙木"
+    ]
+  },
+  "乙|申": {
+    "general": [
+      "丙",
+      "癸"
+    ],
+    "conditional": [
+      "己"
+    ],
+    "note": "己在庚多、欠丙癸等条件下使用；癸透丙藏庚少则不用己。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷二·论木 / 三秋乙木",
+      "卷二·论木 / 七月乙木"
+    ]
+  },
+  "乙|酉": {
+    "general": [
+      "癸"
+    ],
+    "conditional": [
+      "丙",
+      "丁",
+      "壬"
+    ],
+    "note": "白露后先癸，秋分后先丙次癸；丁限支成金局，壬限上半月无癸，不能用一组顺序覆盖全月。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷二·论木 / 八月乙木"
+    ]
+  },
+  "乙|戌": {
+    "general": [
+      "癸"
+    ],
+    "conditional": [
+      "辛"
+    ],
+    "note": "九月端用癸，辛发水源；三秋总论明确惟九月例外，不沿用酉月丙。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷二·论木 / 三秋乙木",
+      "卷二·论木 / 九月乙木"
+    ]
+  },
+  "乙|亥": {
+    "general": [
+      "丙",
+      "戊"
+    ],
+    "conditional": [
+      "甲"
+    ],
+    "note": "丙主戊次；甲制戊须一点壬而戊过多等条件，不是普遍次用。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷二·论木 / 十月乙木"
+    ]
+  },
+  "乙|子": {
+    "general": [
+      "丙"
+    ],
+    "conditional": [
+      "戊"
+    ],
+    "note": "专丙解冻；戊仅救水泛，冬月总论仍说不可把制水土当通用用神。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷二·论木 / 十一月乙木",
+      "卷二·论木 / 冬月之木"
+    ]
+  },
+  "乙|丑": {
+    "general": [
+      "丙"
+    ],
+    "conditional": [],
+    "note": "冻结木章没有十二月乙木专段；冬月总论可支持丙的大方向，不能证实旧表丑月甲为次用或冒称当月逐句一致。",
+    "status": "seasonal_only",
+    "sections": [
+      "卷二·论木 / 十一月乙木",
+      "卷二·论木 / 冬月之木"
+    ]
+  },
+  "丙|寅": {
+    "general": [
+      "壬",
+      "庚"
+    ],
+    "conditional": [
+      "辛",
+      "癸",
+      "戊"
+    ],
+    "note": "壬主庚佐、春总论庚辛佐；癸为无壬姑用，火局无壬癸才取戊，不能无条件替代。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷三·论火 / 三春丙火",
+      "卷三·论火 / 正月丙火"
+    ]
+  },
+  "丙|卯": {
+    "general": [
+      "壬"
+    ],
+    "conditional": [
+      "庚",
+      "辛",
+      "己",
+      "戊"
+    ],
+    "note": "端壬，己仅无壬时姑用；壬多取戊；旧表壬己同列首选不可读为同时必用。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷三·论火 / 二月丙火"
+    ]
+  },
+  "丙|辰": {
+    "general": [
+      "壬"
+    ],
+    "conditional": [
+      "甲",
+      "庚"
+    ],
+    "note": "土局取甲辅壬；无甲用庚助壬泄土，有甲时庚反会破甲，两个分支互斥。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷三·论火 / 三月丙火"
+    ]
+  },
+  "丙|巳": {
+    "general": [
+      "壬",
+      "庚"
+    ],
+    "conditional": [
+      "癸"
+    ],
+    "note": "壬为主、庚发源；无壬姑用癸。需核戊制水及根，不以出现即满足。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷三·论火 / 三夏丙火",
+      "卷三·论火 / 四月丙火"
+    ]
+  },
+  "丙|午": {
+    "general": [
+      "壬",
+      "庚"
+    ],
+    "conditional": [
+      "癸",
+      "甲"
+    ],
+    "note": "壬庚配合须防戊己及丁壬合；癸有局势限制，炎上分支不沿用水为普遍喜用。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷三·论火 / 五月丙火"
+    ]
+  },
+  "丙|未": {
+    "general": [
+      "壬",
+      "庚"
+    ],
+    "conditional": [],
+    "note": "六月壬主庚佐，忌己混及戊制壬；当前月段未支持旧表甲固定次用。",
+    "status": "partially_supported",
+    "sections": [
+      "卷三·论火 / 三夏丙火",
+      "卷三·论火 / 六月丙火"
+    ]
+  },
+  "丙|申": {
+    "general": [
+      "壬"
+    ],
+    "conditional": [
+      "戊"
+    ],
+    "note": "壬仍主，戊限壬多，戊多壬少另论；当前七月段没有甲固定次用依据。",
+    "status": "partially_supported",
+    "sections": [
+      "卷三·论火 / 七月丙火"
+    ]
+  },
+  "丙|酉": {
+    "general": [
+      "壬"
+    ],
+    "conditional": [
+      "癸"
+    ],
+    "note": "壬主，癸仅无壬替代；旧表壬癸并列不能解释成一同优先。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷三·论火 / 八月丙火"
+    ]
+  },
+  "丙|戌": {
+    "general": [
+      "甲",
+      "壬"
+    ],
+    "conditional": [
+      "癸"
+    ],
+    "note": "先甲后壬；无壬癸可替，需核庚破甲与戊困水，不能只见甲壬便成论。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷三·论火 / 九月丙火"
+    ]
+  },
+  "丙|亥": {
+    "general": [
+      "甲",
+      "戊"
+    ],
+    "conditional": [
+      "庚",
+      "壬",
+      "己"
+    ],
+    "note": "木旺用庚、水旺用戊、火旺用壬，水多有甲无戊用己；甲戊并非覆盖所有局势的固定配方。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷三·论火 / 十月丙火"
+    ]
+  },
+  "丙|子": {
+    "general": [
+      "壬",
+      "戊"
+    ],
+    "conditional": [
+      "甲",
+      "己",
+      "癸"
+    ],
+    "note": "壬主戊佐；戊晦光须甲，己在无戊或浊壬条件下使用，癸为无壬替代。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷三·论火 / 十一月丙火"
+    ]
+  },
+  "丙|丑": {
+    "general": [
+      "壬"
+    ],
+    "conditional": [
+      "甲",
+      "辛"
+    ],
+    "note": "土多不可少甲；癸多被己制太过才取辛。当前月段未支持旧表庚固定次用。",
+    "status": "partially_supported",
+    "sections": [
+      "卷三·论火 / 十二月丙火"
+    ]
+  },
+  "丁|寅": {
+    "general": [
+      "庚"
+    ],
+    "conditional": [
+      "甲",
+      "壬",
+      "己"
+    ],
+    "note": "庚劈当令甲引丁；丁壬化木时反忌庚破格，火局与水多须另辨，不把壬直接添加到庚甲同用。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷三·论火 / 正月丁火"
+    ]
+  },
+  "丁|卯": {
+    "general": [
+      "庚",
+      "甲"
+    ],
+    "conditional": [
+      "戊"
+    ],
+    "note": "先庚后甲；须核庚乙贪合，戊只制过多水，不能仅以月令判戊喜用。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷三·论火 / 二月丁火"
+    ]
+  },
+  "丁|辰": {
+    "general": [
+      "甲",
+      "庚"
+    ],
+    "conditional": [
+      "戊",
+      "己"
+    ],
+    "note": "先甲后庚；木局庚先，水局戊己分支反忌甲破土，不能平铺所有候选。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷三·论火 / 三月丁火"
+    ]
+  },
+  "丁|巳": {
+    "general": [
+      "甲",
+      "庚"
+    ],
+    "conditional": [
+      "壬",
+      "戊"
+    ],
+    "note": "甲引丁庚劈甲，甲多庚先；壬制丙、庚无甲戊透为另一分支；癸条件不能遗漏。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷三·论火 / 四月丁火"
+    ]
+  },
+  "丁|午": {
+    "general": [
+      "壬"
+    ],
+    "conditional": [
+      "庚",
+      "癸",
+      "甲"
+    ],
+    "note": "不宜乱用甲；火局壬庚及不贪合条件，无火局水透才用甲庚。旧表只保留其中部分路径。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷三·论火 / 五月丁火"
+    ]
+  },
+  "丁|未": {
+    "general": [
+      "甲",
+      "壬"
+    ],
+    "conditional": [
+      "庚"
+    ],
+    "note": "甲主壬次，庚有配合；水局透水会湿木，不能见水就作生木引丁。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷三·论火 / 六月丁火"
+    ]
+  },
+  "丁|申": {
+    "general": [
+      "甲"
+    ],
+    "conditional": [
+      "丙",
+      "庚",
+      "戊"
+    ],
+    "note": "七月甲丙、申中有庚；戊只在壬癸多时制水，旧表庚与甲并列仍须区分透干及藏支。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷三·论火 / 七月丁火"
+    ]
+  },
+  "丁|酉": {
+    "general": [
+      "甲",
+      "丙",
+      "庚"
+    ],
+    "conditional": [
+      "乙"
+    ],
+    "note": "八月三者并用，七八月无甲可乙而不离丙晒；从财格另论，不按一般配方套用。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷三·论火 / 七月丁火"
+    ]
+  },
+  "丁|戌": {
+    "general": [
+      "甲",
+      "庚"
+    ],
+    "conditional": [],
+    "note": "九月端甲庚；一派戊为泄丁且无甲的另格叙述，不能据此将戊当固定次用。",
+    "status": "partially_supported",
+    "sections": [
+      "卷三·论火 / 七月丁火"
+    ]
+  },
+  "丁|亥": {
+    "general": [
+      "甲",
+      "庚"
+    ],
+    "conditional": [
+      "戊",
+      "癸"
+    ],
+    "note": "来自明确三冬总论，戊癸权宜酌用；当前十月小节无独立完整月文，不冒称十月专段。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷三·论火 / 三冬丁火"
+    ]
+  },
+  "丁|子": {
+    "general": [
+      "甲",
+      "庚"
+    ],
+    "conditional": [
+      "戊",
+      "癸"
+    ],
+    "note": "三冬甲庚；仲冬水多从杀、有丁比则不成立，丙丁多用癸等条件须单独核验。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷三·论火 / 三冬丁火",
+      "卷三·论火 / 十一月丁火"
+    ]
+  },
+  "丁|丑": {
+    "general": [
+      "甲",
+      "庚"
+    ],
+    "conditional": [
+      "戊",
+      "癸"
+    ],
+    "note": "来自三冬总论的甲庚及戊癸酌用；冻结本无十二月丁火独立段，不能给出丑月专有优先级。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷三·论火 / 三冬丁火"
+    ]
+  },
+  "戊|寅": {
+    "general": [
+      "丙",
+      "甲"
+    ],
+    "conditional": [
+      "癸",
+      "庚"
+    ],
+    "note": "正二月合论，以丙除寒、甲疏、癸润；首段先丙后字后疑脱甲，结合后文说明而不静默改原文。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷四·论土 / 三春戊土"
+    ]
+  },
+  "戊|卯": {
+    "general": [
+      "丙",
+      "甲"
+    ],
+    "conditional": [
+      "癸",
+      "庚"
+    ],
+    "note": "沿用正二月合论，需同时查丙、甲、癸与水量；文本先丙后疑脱字，不能称顺序逐字无误。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷四·论土 / 三春戊土"
+    ]
+  },
+  "戊|辰": {
+    "general": [
+      "甲",
+      "丙"
+    ],
+    "conditional": [
+      "癸",
+      "庚"
+    ],
+    "note": "三月甲先丙后癸次；火多水、木局庚等分支须核；月文毋癸字样疑讹，未校原刻。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷四·论土 / 三春戊土",
+      "卷四·论土 / 三月戊土"
+    ]
+  },
+  "戊|巳": {
+    "general": [
+      "甲"
+    ],
+    "conditional": [
+      "丙",
+      "癸",
+      "壬"
+    ],
+    "note": "先甲疏劈、丙癸佐；一派丙为火炎土燥时改查癸壬，不能忽略与一般论的差别。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷四·论土 / 四月戊土"
+    ]
+  },
+  "戊|午": {
+    "general": [
+      "壬",
+      "甲"
+    ],
+    "conditional": [
+      "丙",
+      "癸"
+    ],
+    "note": "先壬次甲、丙酌用；癸力微，火局不能等同壬的作用。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷四·论土 / 五月戊土"
+    ]
+  },
+  "戊|未": {
+    "general": [
+      "癸"
+    ],
+    "conditional": [
+      "丙",
+      "甲"
+    ],
+    "note": "先癸，次丙甲；旧表把甲列首组而丙列次组不是正文顺序，土多甲出另有条件。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷四·论土 / 六月戊土"
+    ]
+  },
+  "戊|申": {
+    "general": [
+      "丙",
+      "癸"
+    ],
+    "conditional": [
+      "甲"
+    ],
+    "note": "先丙后癸、甲次；水局取甲泄水，不能当从财自动成格。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷四·论土 / 七月戊土"
+    ]
+  },
+  "戊|酉": {
+    "general": [
+      "丙",
+      "癸"
+    ],
+    "conditional": [
+      "丁"
+    ],
+    "note": "先丙后癸且不必木疏；丁依据秋土补身末段，需结合全局而非直接替丙。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷四·论土 / 八月戊土"
+    ]
+  },
+  "戊|戌": {
+    "general": [
+      "甲",
+      "癸"
+    ],
+    "conditional": [
+      "丙",
+      "戊"
+    ],
+    "note": "甲先癸次，见金则癸先丙后；水局用戊是另一分支，不能专丙或合化后仍照表。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷四·论土 / 九月戊土"
+    ]
+  },
+  "戊|亥": {
+    "general": [
+      "甲",
+      "丙"
+    ],
+    "conditional": [
+      "丁"
+    ],
+    "note": "先甲次丙；庚见则丁制庚与一般甲丙逻辑区分，水透也需检验救丙。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷四·论土 / 十月戊土"
+    ]
+  },
+  "戊|子": {
+    "general": [
+      "丙"
+    ],
+    "conditional": [
+      "甲",
+      "壬"
+    ],
+    "note": "十一二月合论丙尊甲佐；火多才讨论壬，水多从财另论。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷四·论土 / 十月戊土"
+    ]
+  },
+  "戊|丑": {
+    "general": [
+      "丙"
+    ],
+    "conditional": [
+      "甲",
+      "壬",
+      "癸"
+    ],
+    "note": "十一二月丙主甲佐；癸仅无丙寒滞的特殊叙述，不能视为常规次用。",
+    "status": "partially_supported",
+    "sections": [
+      "卷四·论土 / 十月戊土"
+    ]
+  },
+  "己|寅": {
+    "general": [
+      "丙"
+    ],
+    "conditional": [
+      "庚",
+      "甲",
+      "癸",
+      "戊"
+    ],
+    "note": "丙为尊；甲多用庚、一派戊才用甲、壬多用戊。旧表庚列首组仍须甲木条件。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷四·论土 / 正月己土"
+    ]
+  },
+  "己|卯": {
+    "general": [
+      "甲",
+      "癸"
+    ],
+    "conditional": [
+      "丙",
+      "庚",
+      "丁"
+    ],
+    "note": "先甲疏忌合，癸润、丙助；庚在木局才论，不能让庚破常规甲。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷四·论土 / 二月己土"
+    ]
+  },
+  "己|辰": {
+    "general": [
+      "丙",
+      "癸"
+    ],
+    "conditional": [
+      "甲"
+    ],
+    "note": "先丙后癸随用甲；须得地，庚破甲为病，不只查有无三字。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷四·论土 / 三月己土"
+    ]
+  },
+  "己|巳": {
+    "general": [
+      "癸",
+      "丙"
+    ],
+    "conditional": [
+      "辛",
+      "壬"
+    ],
+    "note": "三夏合论癸主丙次，辛生癸；无癸有壬替代。冻结本没有独立巳月专段。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷四·论土 / 三夏己土"
+    ]
+  },
+  "己|午": {
+    "general": [
+      "癸",
+      "丙"
+    ],
+    "conditional": [
+      "辛",
+      "壬"
+    ],
+    "note": "三夏合论，须防戊癸合；没有独立午月专段，不能声称午月顺序另已精校。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷四·论土 / 三夏己土"
+    ]
+  },
+  "己|未": {
+    "general": [
+      "癸",
+      "丙"
+    ],
+    "conditional": [
+      "辛",
+      "壬"
+    ],
+    "note": "三夏合论支持癸丙，辛及壬为条件补充；原表未记录这些不等于古籍未谈及。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷四·论土 / 三夏己土"
+    ]
+  },
+  "己|申": {
+    "general": [
+      "癸",
+      "丙"
+    ],
+    "conditional": [
+      "辛"
+    ],
+    "note": "三秋合论两处明确癸先丙后，旧表丙癸顺序相反；若仅当无序集合也仍缺辛发源条件。",
+    "status": "conflicts_with_text",
+    "sections": [
+      "卷四·论土 / 三秋己土"
+    ]
+  },
+  "己|酉": {
+    "general": [
+      "癸",
+      "丙"
+    ],
+    "conditional": [
+      "辛",
+      "丁",
+      "甲"
+    ],
+    "note": "三秋癸先丙后；八月金局丙丁救，甲限四库等土盛分支，不能作为酉月固定次用。",
+    "status": "partially_supported",
+    "sections": [
+      "卷四·论土 / 三秋己土"
+    ]
+  },
+  "己|戌": {
+    "general": [
+      "癸",
+      "丙"
+    ],
+    "conditional": [
+      "甲",
+      "辛"
+    ],
+    "note": "三秋主癸丙，九月土盛宜甲疏；旧表甲丙首组须有土盛条件，不能按单月直接跳过癸。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷四·论土 / 三秋己土"
+    ]
+  },
+  "己|亥": {
+    "general": [
+      "丙"
+    ],
+    "conditional": [
+      "甲",
+      "戊",
+      "丁"
+    ],
+    "note": "三冬丙主、甲酌；初冬壬旺戊制，丁不能等同丙解冻。冻结本为季节合论。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷四·论土 / 三冬己土"
+    ]
+  },
+  "己|子": {
+    "general": [
+      "丙"
+    ],
+    "conditional": [
+      "甲",
+      "戊"
+    ],
+    "note": "丙主、甲酌；戊只在壬多具体条件讨论，原文又说戊癸不用与初冬例外，不支持所有子月固定次戊。",
+    "status": "partially_supported",
+    "sections": [
+      "卷四·论土 / 三冬己土"
+    ]
+  },
+  "己|丑": {
+    "general": [
+      "丙"
+    ],
+    "conditional": [
+      "甲",
+      "戊"
+    ],
+    "note": "来自三冬合论，戊须壬多而不能据丑月直接取；无独立丑月段，说明不得虚称逐月原文一致。",
+    "status": "partially_supported",
+    "sections": [
+      "卷四·论土 / 三冬己土"
+    ]
+  },
+  "庚|寅": {
+    "general": [
+      "丙",
+      "甲"
+    ],
+    "conditional": [
+      "丁"
+    ],
+    "note": "丙甲主、丁次；旧表次庚不能由本月无条件支持，土厚甲疏时庚出反制甲。",
+    "status": "partially_supported",
+    "sections": [
+      "卷五·论金 / 正月庚金"
+    ]
+  },
+  "庚|卯": {
+    "general": [
+      "丁",
+      "甲"
+    ],
+    "conditional": [
+      "庚",
+      "丙"
+    ],
+    "note": "丁主甲引、庚劈甲；无丁才用丙，从财木局等分支忌比助，不能普遍加庚。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷五·论金 / 二月庚金"
+    ]
+  },
+  "庚|辰": {
+    "general": [
+      "甲",
+      "丁"
+    ],
+    "conditional": [
+      "丙",
+      "壬",
+      "癸"
+    ],
+    "note": "先甲后丁，不需庚劈甲；壬癸限火局或火干需要制水，不能作为全月固定次用。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷五·论金 / 三月庚金"
+    ]
+  },
+  "庚|巳": {
+    "general": [
+      "壬",
+      "戊"
+    ],
+    "conditional": [
+      "丙",
+      "丁"
+    ],
+    "note": "壬丙戊须分病酌用，原文明确非拘执先后；金局变强才用丁。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷五·论金 / 四月庚金"
+    ]
+  },
+  "庚|午": {
+    "general": [
+      "壬"
+    ],
+    "conditional": [
+      "癸",
+      "戊",
+      "己"
+    ],
+    "note": "壬主癸次；戊己通常忌制水，仅无壬癸制火时才取泄火补金，两个分支不能并用。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷五·论金 / 五月庚金"
+    ]
+  },
+  "庚|未": {
+    "general": [
+      "丁",
+      "甲"
+    ],
+    "conditional": [],
+    "note": "丁先甲次，土局甲先；当前月段未给旧表壬固定次用依据，且支水会改丁的作用。",
+    "status": "partially_supported",
+    "sections": [
+      "卷五·论金 / 六月庚金"
+    ]
+  },
+  "庚|申": {
+    "general": [
+      "丁",
+      "甲"
+    ],
+    "conditional": [
+      "丙"
+    ],
+    "note": "丁主甲引，土局甲先；水局乏丁才用丙，仍需甲，不是丙随时可替。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷五·论金 / 七月庚金"
+    ]
+  },
+  "庚|酉": {
+    "general": [
+      "丁",
+      "甲"
+    ],
+    "conditional": [
+      "丙"
+    ],
+    "note": "丁甲并配丙，不同透藏和刑冲必须检查；不能由羊刃驾杀称号推现实职权。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷五·论金 / 八月庚金"
+    ]
+  },
+  "庚|戌": {
+    "general": [
+      "甲",
+      "壬"
+    ],
+    "conditional": [
+      "丙"
+    ],
+    "note": "先甲疏后壬洗；水局丙救，当前月段没有旧表丁固定次用的依据。",
+    "status": "partially_supported",
+    "sections": [
+      "卷五·论金 / 九月庚金"
+    ]
+  },
+  "庚|亥": {
+    "general": [
+      "丁",
+      "丙"
+    ],
+    "conditional": [
+      "甲",
+      "己"
+    ],
+    "note": "丁造丙暖，甲引丁；亥子水见己制有条件，不能跳过支成水局检查。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷五·论金 / 十月庚金"
+    ]
+  },
+  "庚|子": {
+    "general": [
+      "丁",
+      "甲"
+    ],
+    "conditional": [
+      "丙"
+    ],
+    "note": "取丁甲、次丙；丙丁过多与水局另论，不把表名直接变成喜火的现实建议。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷五·论金 / 十一月庚金"
+    ]
+  },
+  "庚|丑": {
+    "general": [
+      "丙",
+      "丁"
+    ],
+    "conditional": [
+      "甲"
+    ],
+    "note": "丙解冻先、丁炼金次、甲不可少；藏透差别只作传统条件，不据此断人生结果。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷五·论金 / 十二月庚金"
+    ]
+  },
+  "辛|寅": {
+    "general": [
+      "己",
+      "壬"
+    ],
+    "conditional": [
+      "庚",
+      "丙"
+    ],
+    "note": "己为本壬淘，庚制甲；火局与水局分别决定庚壬或丙救，不固定堆加。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷五·论金 / 正月辛金"
+    ]
+  },
+  "辛|卯": {
+    "general": [
+      "壬"
+    ],
+    "conditional": [
+      "甲",
+      "戊"
+    ],
+    "note": "壬主，甲只制戊己病；壬过多反须戊，两个土条件不同。月段二月庚金疑误字，保留原文不隐改。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷五·论金 / 二月辛金"
+    ]
+  },
+  "辛|辰": {
+    "general": [
+      "壬",
+      "甲"
+    ],
+    "conditional": [
+      "癸"
+    ],
+    "note": "壬先甲后；癸用于制丙贪合或火多，不能无条件替壬洗淘。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷五·论金 / 三月辛金"
+    ]
+  },
+  "辛|巳": {
+    "general": [
+      "壬"
+    ],
+    "conditional": [
+      "甲",
+      "癸"
+    ],
+    "note": "壬洗淘，甲制戊、癸作为另一水路；火旺无水取土泄属于替代分支。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷五·论金 / 四月辛金"
+    ]
+  },
+  "辛|午": {
+    "general": [
+      "壬",
+      "己"
+    ],
+    "conditional": [
+      "癸",
+      "甲"
+    ],
+    "note": "壬己兼用、无壬癸替；火局癸可能无力，水土过多才甲，不忽略这些必要条件。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷五·论金 / 五月辛金"
+    ]
+  },
+  "辛|未": {
+    "general": [
+      "壬"
+    ],
+    "conditional": [
+      "庚",
+      "甲"
+    ],
+    "note": "壬主庚佐；戊出需甲隔位制，但仅未中己壬时不可甲。该月内部条件须分流。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷五·论金 / 六月辛金"
+    ]
+  },
+  "辛|申": {
+    "general": [
+      "壬"
+    ],
+    "conditional": [
+      "甲",
+      "戊"
+    ],
+    "note": "壬尊，甲戊酌用；旧表甲列首组仍必须先有土病，壬不在多且不以癸替。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷五·论金 / 七月辛金"
+    ]
+  },
+  "辛|酉": {
+    "general": [
+      "壬"
+    ],
+    "conditional": [
+      "甲",
+      "丁",
+      "戊"
+    ],
+    "note": "无戊不宜甲；金局无壬才用丁、水过多才戊，旧表壬甲不得解释为无条件同取。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷五·论金 / 八月辛金"
+    ]
+  },
+  "辛|戌": {
+    "general": [
+      "壬",
+      "甲"
+    ],
+    "conditional": [
+      "癸"
+    ],
+    "note": "先壬后甲；癸有不同作用，不能当壬等价替代；需核土量与透干。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷五·论金 / 九月辛金"
+    ]
+  },
+  "辛|亥": {
+    "general": [
+      "壬",
+      "丙"
+    ],
+    "conditional": [
+      "戊"
+    ],
+    "note": "先壬后丙，戊制过多壬，戊己过多反困壬埋金。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷五·论金 / 十月辛金"
+    ]
+  },
+  "辛|子": {
+    "general": [
+      "丙",
+      "壬"
+    ],
+    "conditional": [
+      "戊",
+      "甲"
+    ],
+    "note": "通常壬丙两透且不见戊癸；戊限壬多或水局。旧表将戊列首用并把壬降次，会倒置一般与例外。",
+    "status": "conflicts_with_text",
+    "sections": [
+      "卷五·论金 / 十一月辛金"
+    ]
+  },
+  "辛|丑": {
+    "general": [
+      "丙",
+      "壬"
+    ],
+    "conditional": [
+      "戊",
+      "己"
+    ],
+    "note": "先丙后壬，戊己限水多，不能只见季土就再添土。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷五·论金 / 十二月辛金"
+    ]
+  },
+  "壬|寅": {
+    "general": [
+      "庚",
+      "丙"
+    ],
+    "conditional": [
+      "戊",
+      "甲"
+    ],
+    "note": "无比肩羊刃不必戊；比劫庚辛助旺才制，戊多才甲，不能固定三神通用。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷六·论水 / 正月壬水"
+    ]
+  },
+  "壬|卯": {
+    "general": [
+      "戊",
+      "辛"
+    ],
+    "conditional": [
+      "庚"
+    ],
+    "note": "先戊后辛、庚次；木局及比劫重重分别改变需求，不用丙暖。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷六·论水 / 二月壬水"
+    ]
+  },
+  "壬|辰": {
+    "general": [
+      "甲",
+      "庚"
+    ],
+    "conditional": [
+      "癸",
+      "丙"
+    ],
+    "note": "甲疏季土、庚次；癸滋甲、丙制庚都带条件，须查水旺及庚多。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷六·论水 / 三月壬水"
+    ]
+  },
+  "壬|巳": {
+    "general": [
+      "壬",
+      "辛"
+    ],
+    "conditional": [
+      "庚"
+    ],
+    "note": "比肩壬助、辛源、庚佐；无壬从财及多金得地转强的路径不同，不能套同一取用。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷六·论水 / 四月壬水"
+    ]
+  },
+  "壬|午": {
+    "general": [
+      "癸"
+    ],
+    "conditional": [
+      "庚",
+      "辛",
+      "壬"
+    ],
+    "note": "正文癸为用庚为佐、辛癸亦参；旧表庚癸顺序不能替代伤丁与发源的不同任务。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷六·论水 / 五月壬水"
+    ]
+  },
+  "壬|未": {
+    "general": [
+      "辛",
+      "甲"
+    ],
+    "conditional": [
+      "癸"
+    ],
+    "note": "当月明确先辛后甲次癸；木局才泛称金水，旧表庚固定次用未由本月指名支持。",
+    "status": "partially_supported",
+    "sections": [
+      "卷六·论水 / 六月壬水"
+    ]
+  },
+  "壬|申": {
+    "general": [
+      "戊",
+      "丁"
+    ],
+    "conditional": [
+      "庚",
+      "甲"
+    ],
+    "note": "戊主丁佐，须辰戌戊而非申中受病戊；庚、甲出入属特殊木多或戊多条件，不是统一补项。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷六·论水 / 七月壬水"
+    ]
+  },
+  "壬|酉": {
+    "general": [
+      "甲"
+    ],
+    "conditional": [
+      "庚",
+      "戊"
+    ],
+    "note": "甲制戊，无甲用金是替代；申亥壬多另用戊。当前月段未支持旧表丙固定次用。",
+    "status": "partially_supported",
+    "sections": [
+      "卷六·论水 / 八月壬水"
+    ]
+  },
+  "壬|戌": {
+    "general": [
+      "甲",
+      "丙"
+    ],
+    "conditional": [
+      "戊"
+    ],
+    "note": "甲主丙次，水多乏丙又用戊；须核戊出、己庚杂乱，不是二字见即足够。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷六·论水 / 九月壬水"
+    ]
+  },
+  "壬|亥": {
+    "general": [
+      "戊",
+      "丙"
+    ],
+    "conditional": [
+      "庚"
+    ],
+    "note": "戊丙主庚次，甲破戊须庚救；支成水局无土之润下分支不能沿用一般戊制。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷六·论水 / 十月壬水"
+    ]
+  },
+  "壬|子": {
+    "general": [
+      "戊",
+      "丙"
+    ],
+    "conditional": [],
+    "note": "戊先丙后，并用须得所；水局及丁争合会改变条件，不据此许现实富贵。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷六·论水 / 十一月壬水"
+    ]
+  },
+  "壬|丑": {
+    "general": [
+      "丙"
+    ],
+    "conditional": [
+      "丁",
+      "甲",
+      "戊"
+    ],
+    "note": "上下半月同丙为主，甲佐；丁在金局或合化等条件下讨论，戊限多壬。旧表丙丁首组不能抹去这些限制。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷六·论水 / 十二月壬水"
+    ]
+  },
+  "癸|寅": {
+    "general": [
+      "辛",
+      "丙"
+    ],
+    "conditional": [
+      "庚",
+      "壬"
+    ],
+    "note": "先辛后丙，另段强调辛主庚次、丙可少；壬限火局救辛，须保留同章侧重点差别。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷六·论水 / 正月癸水"
+    ]
+  },
+  "癸|卯": {
+    "general": [
+      "庚"
+    ],
+    "conditional": [
+      "辛"
+    ],
+    "note": "专庚、辛次；丁出与庚辛重见配己丁的例外不同，不能只拿一条禁忌遍用于全章。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷六·论水 / 二月癸水"
+    ]
+  },
+  "癸|辰": {
+    "general": [
+      "丙"
+    ],
+    "conditional": [
+      "辛",
+      "甲"
+    ],
+    "note": "清明后专丙、谷雨后辛甲佐；旧表辛与丙并首组需节内位置条件，月份本身不足。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷六·论水 / 三月癸水"
+    ]
+  },
+  "癸|巳": {
+    "general": [
+      "辛"
+    ],
+    "conditional": [
+      "庚",
+      "壬"
+    ],
+    "note": "辛主、无辛庚替，壬保护金源制火；庚辛并列不能理解为同时等价。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷六·论水 / 四月癸水"
+    ]
+  },
+  "癸|午": {
+    "general": [
+      "庚",
+      "辛"
+    ],
+    "conditional": [
+      "壬",
+      "癸"
+    ],
+    "note": "金发源仍需比劫抵火，庚辛壬参酌；火局无壬等分支不能忽略。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷六·论水 / 五月癸水"
+    ]
+  },
+  "癸|未": {
+    "general": [
+      "庚",
+      "辛"
+    ],
+    "conditional": [
+      "壬",
+      "癸"
+    ],
+    "note": "上半月金弱须比劫、下半月金有气无比亦可；旧表仅壬未体现癸及节内分支。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷六·论水 / 六月癸水"
+    ]
+  },
+  "癸|申": {
+    "general": [
+      "丁"
+    ],
+    "conditional": [
+      "甲"
+    ],
+    "note": "丁为用、甲引有焰；月段区分丁坐午与未戌，不支持旧历史引文把通根午戌未说成同等条件。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷六·论水 / 七月癸水"
+    ]
+  },
+  "癸|酉": {
+    "general": [
+      "辛"
+    ],
+    "conditional": [
+      "丙"
+    ],
+    "note": "辛主丙佐且隔位同透；末句丙辛怕用疑讹，与前文相反，未校影像不得静默改成皆用。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷六·论水 / 八月癸水"
+    ]
+  },
+  "癸|戌": {
+    "general": [
+      "辛"
+    ],
+    "conditional": [
+      "甲",
+      "癸",
+      "壬"
+    ],
+    "note": "辛源、比肩滋甲制戊；甲须水滋，壬仅见甲的条件叙述，不是无条件壬癸同加。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷六·论水 / 九月癸水"
+    ]
+  },
+  "癸|亥": {
+    "general": [
+      "庚",
+      "辛"
+    ],
+    "conditional": [
+      "戊",
+      "丁",
+      "丙"
+    ],
+    "note": "庚辛主，壬多才戊、庚辛一派才丁、木局丙丁又另论；旧表丙戊不能普遍暖局制水。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷六·论水 / 十月癸水"
+    ]
+  },
+  "癸|子": {
+    "general": [
+      "丙",
+      "辛"
+    ],
+    "conditional": [],
+    "note": "丙解冻辛滋扶，需分壬透、水局及戊己杀重；传统比喻不转换为疾病死亡个人结论。",
+    "status": "supported_with_conditions",
+    "sections": [
+      "卷六·论水 / 十一月癸水"
+    ]
+  },
+  "癸|丑": {
+    "general": [
+      "丙"
+    ],
+    "conditional": [
+      "壬",
+      "戊",
+      "丁",
+      "辛",
+      "庚"
+    ],
+    "note": "丙主；丁限癸己会党夜生等特例，金用于泄水太过的辅救；当前月文未支持旧表甲固定次用。",
+    "status": "partially_supported",
+    "sections": [
+      "卷六·论水 / 十二月癸水"
+    ]
+  }
+}
